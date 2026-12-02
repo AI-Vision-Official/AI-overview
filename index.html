@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a11">
+  <title>AI Field Guide</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AI Field Guide home">
+        <img src="ai-vision-logo.png" alt="AI Vision Official logo">
+        <span><b>AI VISION</b><small>FIELD GUIDE</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="snapshot" id="snapshot">FREE AI DIRECTORY</span>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">NL <span>↔</span> EN</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div class="eyebrow"><i></i><span data-i18n="eyebrow">THE PRACTICAL AI INDEX</span></div>
+        <h1 data-i18n="heading">Find your next<br><em>AI tool.</em></h1>
+        <p data-i18n="subheading">A hands-on directory of capable models and the apps that run them — with free access and offline use clearly marked.</p>
+        <div class="stats"><div><strong id="totalCount">0</strong><span data-i18n="listed">listed resources</span></div><div><strong id="offlineCount">0</strong><span data-i18n="offlineModels">offline-capable models</span></div><div><strong>2</strong><span data-i18n="languages">languages</span></div></div>
+      </section>
+
+      <nav class="view-tabs" aria-label="Main views"><button class="view-tab active" id="directoryTab" type="button" data-i18n="directoryTab">Directory</button><button class="view-tab" id="lexiconTab" type="button" data-i18n="lexiconTab">Lexicon</button><button class="view-tab" id="insiderTab" type="button" data-i18n="insiderTab">Insider secrets</button><button class="view-tab" id="developerTab" type="button" data-i18n="developerTab">Developer</button></nav>
+      <section id="directoryView">
+      <section class="directory" aria-label="AI directory">
+        <div class="controls">
+          <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" autocomplete="off" data-placeholder="search" placeholder="Search models, tools, skills…"><kbd>/</kbd></label>
+          <label class="offline-filter"><input id="offlineOnly" type="checkbox"><span class="checkmark"></span><span data-i18n="offlineOnly">Offline-capable only</span></label>
+        </div>
+        <nav class="category-nav" id="categoryNav" aria-label="Categories"></nav>
+        <div class="results-bar"><span id="resultCount"></span><span class="legend"><i class="dot local"></i><span data-i18n="localKey">runs on your device</span><i class="dot hosted"></i><span data-i18n="hostedKey">hosted / online</span></span></div>
+        <div class="card-grid" id="cardGrid"></div>
+        <div class="empty-state" id="emptyState" hidden><span>⌕</span><strong data-i18n="emptyTitle">Nothing found</strong><p data-i18n="emptyText">Try a different search or category.</p></div>
+      </section>
+
+      <aside class="fineprint"><span class="fine-icon">✳</span><p data-i18n="disclaimer">“Free” can mean open weights, a free hosted tier, or a free app. Hosted quotas and model availability change often; check the provider before relying on a feature. Open weights may have license or hardware restrictions.</p></aside>
+      </section>
+      <section class="lexicon-view" id="lexiconView" hidden aria-label="AI lexicon">
+        <div class="lexicon-heading"><div><div class="eyebrow"><i></i><span data-i18n="lexiconEyebrow">PLAIN-LANGUAGE GLOSSARY</span></div><h2 data-i18n="lexiconTitle">AI, in plain words.</h2><p data-i18n="lexiconIntro">A simple A–Z guide to the terms, tools and ideas you’ll meet in AI.</p></div><span class="lex-count" id="lexiconCount"></span></div>
+        <label class="searchbox lex-search"><span aria-hidden="true">⌕</span><input id="lexiconSearch" type="search" autocomplete="off" placeholder="Search terms and definitions…"><kbd>/</kbd></label>
+        <nav class="alphabet-nav" id="alphabetNav" aria-label="Filter terms by first letter"></nav>
+        <div class="lexicon-list" id="lexiconList"></div>
+        <div class="empty-state" id="lexiconEmpty" hidden><span>⌕</span><strong data-i18n="lexEmptyTitle">No terms found</strong><p data-i18n="lexEmptyText">Try another word or letter.</p></div>
+      </section>
+      <section class="insider-view" id="insiderView" hidden aria-label="Insider tips"><div class="lexicon-heading"><div><div class="eyebrow"><i></i><span data-i18n="insiderEyebrow">USE AI A LITTLE SMARTER</span></div><h2 data-i18n="insiderTitle">Useful tricks, hiding in plain sight.</h2><p data-i18n="insiderIntro">Small ways to get more thoughtful, useful results from the AI you already have.</p></div></div><div class="insider-grid" id="insiderGrid"></div></section>
+      <section class="developer-view" id="developerView" hidden aria-label="Developer information"><div class="lexicon-heading"><div><div class="eyebrow"><i></i><span data-i18n="developerEyebrow">PROJECT NOTES & SOURCE</span></div><h2 data-i18n="developerTitle">Made to explore AI.</h2><p data-i18n="developerIntro">A compact, bilingual field guide to AI tools and ideas, designed to make discovery and experimentation easier.</p></div></div><div class="developer-grid"><article class="dev-card"><span class="dev-kicker" data-i18n="projectLabel">THE PROJECT</span><h3 data-i18n="projectHeading">A practical starting point</h3><p data-i18n="projectCopy">Browse tools by category, check whether they can run locally, look up unfamiliar terms, and find ideas for getting more from AI. Listings are informational, not endorsements.</p></article><article class="dev-card"><span class="dev-kicker" data-i18n="sourceLabel">SOURCE & EXPORT</span><h3 data-i18n="sourceHeading">Take it to GitHub</h3><p data-i18n="sourceCopy">Download the static project files, unzip them, then create a repository and upload the files. No build step is needed.</p><div class="dev-actions"><button class="dev-button primary" id="downloadZip" type="button" data-i18n="downloadZip">Download source ZIP</button><a class="dev-button" href="https://github.com/new" target="_blank" rel="noopener noreferrer" data-i18n="createRepo">Create GitHub repo ↗</a></div><p class="dev-note" id="exportStatus" aria-live="polite"></p></article><article class="dev-card docs-card"><span class="dev-kicker" data-i18n="docsLabel">DOCUMENTATION & LICENSE</span><div class="doc-links"><a href="README.md" target="_blank" data-i18n="readmeLink">Read README ↗</a><a href="LICENSE" target="_blank" data-i18n="licenseLink">MIT License ↗</a></div><p data-i18n="licenseCopy">The source is MIT-licensed. Third-party names, marks and assets retain their owners’ rights; see README for project details.</p></article></div></section>
+    </main>
+    <footer><span>AI VISION OFFICIAL</span><span data-i18n="footer">A practical, evolving reference · not an endorsement</span></footer>
+  </div>
+</body>
+</html>
